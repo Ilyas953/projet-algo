@@ -1,0 +1,9 @@
+# Fichiers générés par Maven et par les éditeurs
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+out/
