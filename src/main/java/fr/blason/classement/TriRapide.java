@@ -17,7 +17,7 @@ public class TriRapide {
     public static List<Integer> petits(List<Integer> liste, int pivot) {
         List<Integer> resultat = new ArrayList<>();
         for (int valeur : liste) {
-            if (valeur < pivot) {
+            if (valeur <= pivot) {
                 resultat.add(valeur);
             }
         }
@@ -29,7 +29,13 @@ public class TriRapide {
      * À COMPLÉTER.
      */
     public static List<Integer> grands(List<Integer> liste, int pivot) {
-        return new ArrayList<>();
+        List<Integer> resultat = new ArrayList<>();
+        for (int valeur : liste) {
+            if (valeur > pivot) {
+                resultat.add(valeur);
+            }
+        }
+        return resultat;
     }
 
     /**
@@ -37,17 +43,28 @@ public class TriRapide {
      * À COMPLÉTER.
      */
     public static List<Integer> trier(List<Integer> liste) {
-        return new ArrayList<>(liste);
+        if (liste.size() < 2) {                                   // cas de base
+            return new ArrayList<>(liste);
+        }
+
+        int pivot = liste.get(0);
+        List<Integer> reste = liste.subList(1, liste.size());     // tout sauf le pivot
+        List<Integer> resultat = new ArrayList<>(trier(petits(reste, pivot)));
+        resultat.add(pivot);
+        resultat.addAll(trier(grands(reste, pivot)));
+        return resultat;
+
     }
 
     /**
      * Tri des scores avec Collections.sort (ajouté par Kevin pendant la démo, « ça marche, non ? »).
-     */
+
     public static List<Integer> trierAvecCollections(List<Integer> scores) {
         List<Integer> copie = new ArrayList<>(scores);
         Collections.sort(copie);
         return copie;
     }
+    */
 
     /**
      * Médiane des scores : la valeur du milieu de la liste triée ; avec un nombre pair de scores, la moyenne des

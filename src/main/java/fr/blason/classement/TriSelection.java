@@ -13,15 +13,21 @@ public class TriSelection {
      * À COMPLÉTER.
      */
     public static int indiceDuMinimum(double[] tableau, int debut) {
-        return debut;
+        int indiceMin = debut;
+        for (int i = debut + 1; i < tableau.length; i++) {
+            if (tableau[i] < tableau[indiceMin]) {
+                indiceMin = i;
+            }
+        }
+        return indiceMin;
     }
-
-    /**
+     /**
      * Échange le contenu des cases i et j.
      */
     public static void echanger(double[] tableau, int i, int j) {
+        double temporaire = tableau[i];
         tableau[i] = tableau[j];
-        tableau[j] = tableau[i];
+        tableau[j] = temporaire;
     }
 
     /**
@@ -29,20 +35,28 @@ public class TriSelection {
      * À COMPLÉTER.
      */
     public static void trierCroissant(double[] tableau) {
+        for (int i = 0 ; i < tableau.length ; i++){
+            int indiceMin = indiceDuMinimum(tableau,i);
+            echanger(tableau,i,indiceDuMinimum(tableau, i));
+        }
     }
 
-    /**
-     * Tri « express » avec la méthode toute faite de Java (ajouté par Kevin : « pourquoi se fatiguer ? »).
-     */
-    public static void trierAvecJava(double[] tableau) {
-        Arrays.sort(tableau);
-    }
+
+
 
     /**
      * NOUVEAU tableau trié par ordre décroissant (la meilleure moyenne d'abord) ; le tableau reçu n'est pas modifié.
      * À COMPLÉTER.
      */
     public static double[] classementDecroissant(double[] moyennes) {
-        return new double[0];
+
+        double[] copie = moyennes.clone();
+        for (int i = 0; i < copie.length - 1; i--) {
+            int indiceMax = indiceDuMaximum(copie, i);
+            double temp = copie[i];
+            copie[i] = copie[indiceMax] ;
+            copie[indiceMax] = temp;
+        }
+        return copie;
     }
 }
