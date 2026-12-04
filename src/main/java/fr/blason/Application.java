@@ -19,7 +19,7 @@ import java.util.Scanner;
  * des résultats justes dès que vos méthodes sont justes.
  * Lancement : mvn compile exec:java (ou le bouton « Run » de votre éditeur sur cette classe).
  */
-public final class 1Application {
+public final class Application {
 
     private Application() {
     }
