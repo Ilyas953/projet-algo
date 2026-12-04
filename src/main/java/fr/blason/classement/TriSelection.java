@@ -49,14 +49,6 @@ public class TriSelection {
      * À COMPLÉTER.
      */
     public static double[] classementDecroissant(double[] moyennes) {
-
-        double[] copie = moyennes.clone();
-        for (int i = 0; i < copie.length - 1; i--) {
-            int indiceMax = indiceDuMaximum(copie, i);
-            double temp = copie[i];
-            copie[i] = copie[indiceMax] ;
-            copie[indiceMax] = temp;
-        }
-        return copie;
+        return moyennes;
     }
 }

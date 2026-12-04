@@ -80,6 +80,6 @@ public class TriRapide {
      * À COMPLÉTER.
      */
     public static List<Integer> podium(List<Integer> scores, int n) {
-        return new ArrayList<>();
+
     }
 }
