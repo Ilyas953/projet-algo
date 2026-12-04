@@ -33,7 +33,7 @@ public static double moyenne(double[] notes) {
 Le format est **`IMPACT EQUIPE : <votre prénom> — <ce que vous avez fait>`**. Un test vérifie sa présence.
 
 ### Les règles
-- ❌ **Ne modifiez pas** `Application.java` (la console), `DonneesEcole.java` (les données), `pom.xml` ni les
+- ❌ **Ne modifiez pas** `Application.java` (la console), `DonneesEcole.java` (les données) ni les
   fichiers de `src/test` (les tests). Je le vérifierai avec Git.
 - ❌ Ne renommez pas les méthodes et ne changez pas leurs paramètres : la console et les tests s'en servent.
 - ❌ Pas de tri tout fait (`Arrays.sort`, `Collections.sort`…) : vous écrivez les algorithmes du cours.
@@ -58,7 +58,7 @@ entraidez-vous, et terminez ensemble les règles communes (`ConventionsTest`). C
 
 ## 3. Installer et lancer le projet
 
-**Il vous faut** : un JDK 17 ou plus récent, et IntelliJ IDEA Community (recommandé) ou VS Code avec
+**Il vous faut** : un JDK 25 ou plus récent, et IntelliJ IDEA Community (recommandé) ou VS Code avec
 l'« Extension Pack for Java ».
 
 1. Récupérez le dépôt de l'équipe (voir la partie Git ci-dessous) et ouvrez le dossier dans votre éditeur :
